@@ -11,6 +11,7 @@ import pandas as pd
 import joblib
 import warnings
 warnings.filterwarnings("ignore")
+import tensorflow as tf
 
 # ─── Paths ───────────────────────────────────────────────────────────────────
 BASE_DIR    = os.path.dirname(os.path.abspath(__file__))
@@ -52,19 +53,18 @@ def _encode_nature(n: str) -> int:
 
 
 def _load_cnn_lstm():
-    global _cnn_lstm_lat, _cnn_lstm_lon, _scaler, _processed_df
+    global _cnn_lstm_lat, _cnn_lstm_lon, _scaler, _full_df
     if _cnn_lstm_lat is not None:
         return
-
-    from keras.models import load_model
-    from keras.initializers import Orthogonal
     from sklearn.preprocessing import StandardScaler
+    
 
-    from keras.models import load_model
+    _cnn_lstm_lat = tf.keras.models.load_model(CNN_LSTM_LAT_PATH, compile=False)
+    _cnn_lstm_lon = tf.keras.models.load_model(CNN_LSTM_LON_PATH, compile=False)
 
-    _cnn_lstm_lat = load_model(CNN_LSTM_LAT_PATH, compile=False)
-    _cnn_lstm_lon = load_model(CNN_LSTM_LON_PATH, compile=False)
-
+    _full_df = _load_and_prepare_csv()
+    X_all = _full_df[TRACK_FEATURES].values.astype(float)
+    _scaler = StandardScaler().fit(X_all)
 
 def _load_rf():
     global _rf_model, _encoders
@@ -72,6 +72,14 @@ def _load_rf():
         return
     _rf_model  = joblib.load(RF_MODEL_PATH)
     _encoders  = joblib.load(ENCODERS_PATH)
+
+
+def _load_and_prepare_csv() -> pd.DataFrame:
+    """Load and prepare the processed CSV for scaler fitting."""
+    if not os.path.exists(PROCESSED_CSV):
+        raise FileNotFoundError(f"Processed CSV not found at {PROCESSED_CSV}")
+    df = pd.read_csv(PROCESSED_CSV)
+    return _prepare_track_df(df)
 
 
 def _prepare_track_df(df: pd.DataFrame) -> pd.DataFrame:
