@@ -6,7 +6,7 @@ from PIL import Image
 import io
 import os
 
-API_BASE = os.environ.get("API_BASE_URL", "https://cyclone-track-intensity.onrender.com/")
+API_BASE = os.environ.get("API_BASE_URL", "https://cyclone-track-intensity.onrender.com")
 
 TRACK_SAMPLES = [
     {"label": "MICHAUNG 2023 — Bay of Bengal (Dec, SCS)",
