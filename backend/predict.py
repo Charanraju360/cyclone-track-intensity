@@ -17,8 +17,8 @@ BASE_DIR    = os.path.dirname(os.path.abspath(__file__))
 MODELS_DIR  = os.path.join(BASE_DIR, "models")
 DATA_DIR    = os.path.join(BASE_DIR, "data")
 
-CNN_LSTM_LAT_PATH  = os.path.join(MODELS_DIR, "cnn_lstm_latitude_model.h5")
-CNN_LSTM_LON_PATH  = os.path.join(MODELS_DIR, "cnn_lstm_longitude_model.h5")
+CNN_LSTM_LAT_PATH = os.path.join(MODELS_DIR, "cnn_lstm_latitude_model.keras")
+CNN_LSTM_LON_PATH = os.path.join(MODELS_DIR, "cnn_lstm_longitude_model.keras")
 RF_MODEL_PATH      = os.path.join(MODELS_DIR, "cyclone_random_forest_model.pkl")
 ENCODERS_PATH      = os.path.join(MODELS_DIR, "cyclone_encoders.pkl")
 PROCESSED_CSV      = os.path.join(DATA_DIR,   "processed_ibtracs.csv")
@@ -59,19 +59,12 @@ def _load_cnn_lstm():
     from keras.models import load_model
     from keras.initializers import Orthogonal
     from sklearn.preprocessing import StandardScaler
-    
-    _cnn_lstm_lat = load_model(
-        CNN_LSTM_LAT_PATH,
-        compile=False,
-        custom_objects={"Orthogonal": Orthogonal}
-    )
-    
-    _cnn_lstm_lon = load_model(
-        CNN_LSTM_LON_PATH,
-        compile=False,
-        custom_objects={"Orthogonal": Orthogonal}
-    )
-    
+
+    from keras.models import load_model
+
+    _cnn_lstm_lat = load_model(CNN_LSTM_LAT_PATH, compile=False)
+    _cnn_lstm_lon = load_model(CNN_LSTM_LON_PATH, compile=False)
+
 
 def _load_rf():
     global _rf_model, _encoders
