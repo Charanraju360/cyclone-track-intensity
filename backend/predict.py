@@ -57,12 +57,21 @@ def _load_cnn_lstm():
         return
 
     from tensorflow.keras.models import load_model
+    from tensorflow.keras.initializers import Orthogonal
     from sklearn.preprocessing import StandardScaler
 
-    _cnn_lstm_lat = load_model(CNN_LSTM_LAT_PATH, compile=False)
-    _cnn_lstm_lon = load_model(CNN_LSTM_LON_PATH, compile=False)
+    _cnn_lstm_lat = load_model(
+        CNN_LSTM_LAT_PATH,
+        compile=False,
+        custom_objects={"Orthogonal": Orthogonal}
+    )
 
-    # Rebuild scaler from processed CSV (same as notebook Cell 35)
+    _cnn_lstm_lon = load_model(
+        CNN_LSTM_LON_PATH,
+        compile=False,
+        custom_objects={"Orthogonal": Orthogonal}
+    )
+
     _processed_df = pd.read_csv(PROCESSED_CSV, low_memory=False)
     _processed_df = _prepare_track_df(_processed_df)
 
