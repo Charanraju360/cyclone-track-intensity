@@ -4,7 +4,7 @@ import streamlit as st
 import requests
 import os
 
-API_BASE = os.environ.get("API_BASE_URL", "http://localhost:8000")
+API_BASE = os.environ.get("API_BASE_URL", "https://cyclone-track-intensity.onrender.com/")
 
 # One sample per IMD category, covering all 7 types
 INTENSITY_SAMPLES = [
