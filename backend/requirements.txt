@@ -6,9 +6,7 @@ pandas==2.2.2
 scikit-learn==1.4.2
 joblib==1.4.2
 
-tensorflow==2.15.0
-keras==2.15.0
-h5py==3.10.0
+tensorflow==2.16.1
 
 matplotlib==3.9.0
 cartopy==0.23.0
