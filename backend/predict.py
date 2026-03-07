@@ -12,6 +12,7 @@ import joblib
 import warnings
 warnings.filterwarnings("ignore")
 import tensorflow as tf
+from tensorflow.keras.initializers import Orthogonal
 
 # ─── Paths ───────────────────────────────────────────────────────────────────
 BASE_DIR    = os.path.dirname(os.path.abspath(__file__))
@@ -58,9 +59,17 @@ def _load_cnn_lstm():
         return
     from sklearn.preprocessing import StandardScaler
     
+    _cnn_lstm_lat = tf.keras.models.load_model(
+        CNN_LSTM_LAT_PATH,
+        custom_objects={"Orthogonal": Orthogonal},
+        compile=False
+    )
 
-    _cnn_lstm_lat = tf.keras.models.load_model(CNN_LSTM_LAT_PATH, compile=False)
-    _cnn_lstm_lon = tf.keras.models.load_model(CNN_LSTM_LON_PATH, compile=False)
+    _cnn_lstm_lon = tf.keras.models.load_model(
+        CNN_LSTM_LON_PATH,
+        custom_objects={"Orthogonal": Orthogonal},
+        compile=False
+    )
 
     _full_df = _load_and_prepare_csv()
     X_all = _full_df[TRACK_FEATURES].values.astype(float)
