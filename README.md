@@ -240,21 +240,6 @@ Frontend dependencies include:
 - NumPy
 - Pillow
 
-## Validation and Reliability Notes
-
-This repository is primarily a data science and demonstration system. It should not be represented as an operational cyclone-warning system without further validation.
-
-Important limitations:
-
-- Track notebooks use random row-level splits rather than storm-level or chronological splits.
-- Nearby observations from the same cyclone may appear in both training and test data.
-- The track linear baseline includes current latitude and longitude as inputs to latitude and longitude targets.
-- Intensity pressure is missing for a large share of observations and is reconstructed or median-imputed.
-- Track evaluation is not separated into true forecast horizons.
-- The backend's track model selector does not load separate LSTM weights; both choices currently load the serialized CNN-LSTM models.
-- There is no tracked automated test suite, CI/CD workflow or container configuration.
-- A live deployment URL is referenced by the frontend, but live availability should be verified independently.
-
 ## Deployment
 
 The repository contains an Uvicorn startup script:
